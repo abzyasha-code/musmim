@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музыкальная открытка</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        #playBtn {
+            padding: 18px 36px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #ff4757;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        #playBtn:active {
+            transform: scale(0.95);
+        }
+        .playing {
+            background-color: #2ed573 !important;
+            box-shadow: 0 8px 20px rgba(46, 213, 115, 0.4) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="statusText">Нажмите, чтобы включить музыку</h1>
+    <button id="playBtn">▶ Включить</button>
+
+    <!-- Укажите имя вашего аудиофайла в атрибуте src -->
+    <audio id="bgMusic" src="music.mp3" preload="auto" loop></audio>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('playBtn');
+        const statusText = document.getElementById('statusText');
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.textContent = '⏸ Пауза';
+                    btn.classList.add('playing');
+                    statusText.textContent = 'Музыка играет 🎵';
+                }).catch(err => {
+                    console.log('Автозапуск заблокирован браузером:', err);
+                });
+            } else {
+                audio.pause();
+                btn.textContent = '▶ Включить';
+                btn.classList.remove('playing');
+                statusText.textContent = 'На паузе';
+            }
+        }
+
+        btn.addEventListener('click', togglePlay);
+
+        // Попытка автоматического запуска при открытии страницы с NFC
+        window.addEventListener('load', () => {
+            audio.play().then(() => {
+                btn.textContent = '⏸ Пауза';
+                btn.classList.add('playing');
+                statusText.textContent = 'Музыка играет 🎵';
+            }).catch(() => {
+                // Если браузер запретил автозапуск, ждём нажатия кнопки пользователем
+            });
+        });
+    </script>
+
+</body>
+</html>
